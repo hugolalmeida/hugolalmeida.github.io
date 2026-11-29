@@ -1,0 +1,9 @@
+.superpowers/
+node_modules/
+tmp/
+.impeccable/review/
+
+# Notas internas de planejamento e design (ficam só neste PC)
+docs/
+PRODUCT.md
+.impeccable/

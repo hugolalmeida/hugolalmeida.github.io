@@ -1,0 +1,27 @@
+/* Identidade herdada do portfólio de Hugo L. Almeida */
+:root {
+  --ink: #110d24;
+  --ink-2: #1a1533;
+  --ink-3: #251e45;
+  --paper: #f1edff;
+  --muted: #aaa4c4;
+  --lavender: #b9a0ff;
+  --blue: #779cff;
+  --line: rgba(241, 237, 255, 0.12);
+  --line-strong: rgba(185, 160, 255, 0.35);
+
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-accent: Georgia, 'Times New Roman', serif;
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --wrap: 1180px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --section: clamp(80px, 11vw, 140px);
+  --header-h: 68px;
+
+  --shadow-window: 0 16px 28px -14px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
