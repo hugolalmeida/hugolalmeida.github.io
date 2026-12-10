@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://hugolalmeida.github.io/kit
+Sitemap: https://hugolalmeida.github.io/kit/sitemap.xml
