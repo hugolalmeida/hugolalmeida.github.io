@@ -30,6 +30,8 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html 404.html favicon.svg assets links _site/
+          # Site do Kit Básico, gerado à parte. Ver kit/LEIA-ME.md.
+          cp -r kit _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

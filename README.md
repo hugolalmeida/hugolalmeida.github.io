@@ -33,4 +33,4 @@ npm run check   # verificações rápidas (preços, termos proibidos, links do W
 3. Em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
 4. Acompanhe o workflow **Publicar página no GitHub Pages** na aba **Actions**.
 
-O workflow roda os testes e publica **só** `index.html`, `404.html`, `favicon.svg`, `assets/` e `links/`. Documentos de planejamento, ferramentas e notas de design não vão para o ar.
+O workflow roda os testes e publica `index.html`, `404.html`, `favicon.svg`, `assets/`, `links/` e `kit/`. Documentos de planejamento, ferramentas e notas de design não vão para o ar. A pasta `kit/` é o site do Kit Básico; veja `kit/LEIA-ME.md`.

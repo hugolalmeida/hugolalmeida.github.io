@@ -194,6 +194,7 @@ test('deploy-publishes-only-site-files', () => {
   const y = readFileSync(p, 'utf8');
   assert.match(y, /npm test/);
   assert.match(y, /cp -r index\.html 404\.html favicon\.svg assets links _site\//);
+  assert.match(y, /cp -r kit _site\//);
   assert.match(y, /path: _site/);
   for (const leak of ['docs', 'PRODUCT.md', '.impeccable', 'tools']) assert.ok(!new RegExp(`cp[^\n]*${leak.replace('.', '\.')}`).test(y), `publicaria ${leak}`);
 });
