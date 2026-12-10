@@ -2,7 +2,7 @@
 
 Este diretório é o site público do Kit Básico, em HTML estático. Não edite estes arquivos à mão: o próximo build substitui a pasta, e este texto precisa ser recolocado depois.
 
-Fonte: repositório Origin [`hugo-tech/kit-agente-whatsapp`](https://origin.cursor.com/hugo-tech/kit-agente-whatsapp). Esta cópia saiu do commit `324f9ba8b5f80a046eba22307ac5d25c4392f5eb`, na branch `cursor/preco-kit-basico-7d32`.
+Fonte: repositório Origin [`hugo-tech/kit-agente-whatsapp`](https://origin.cursor.com/hugo-tech/kit-agente-whatsapp). Esta cópia saiu do commit `31aa547ffce6be5faa90b271df7a01401b51ba1c`, na branch `cursor/preco-kit-basico-7d32`.
 
 O preço do cartão depende de `hotmartUrl` em `src/config/site.ts`. Enquanto estiver vazio, o botão fica “Em breve”. Com uma URL `https`, o mesmo botão vira “Comprar”.
 
