@@ -1,5 +1,32 @@
-/* Identidade herdada do portfólio de Hugo L. Almeida */
+/* Site principal: mesma linguagem editorial clara do /kit/.
+   A paleta antiga fica no fim do arquivo e só alimenta /links. */
 :root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --txt: #111216;
+  --quiet: #4b4e57;
+  --hairline: rgba(17, 18, 22, 0.10);
+  --hairline-strong: rgba(17, 18, 22, 0.18);
+  --purple: #5b21b6;
+  --purple-soft: #6d28d9;
+  --purple-on-ink: #a78bfa;
+  --green: #15803d;
+  --night: #0e0c15;
+  --night-txt: #f4f2ee;
+  --night-quiet: #c9c4d6;
+  --night-line: rgba(255, 255, 255, 0.12);
+  --selection: #ddd6fe;
+
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --header-h: 64px;
+  --wrap: 1120px;
+  --measure: 68ch;
+  --gutter: 20px;
+  --section: clamp(64px, 7vw, 88px);
+  --radius: 12px;
+
+  /* /links — paleta anterior, intacta */
   --ink: #110d24;
   --ink-2: #1a1533;
   --ink-3: #251e45;
@@ -9,19 +36,13 @@
   --blue: #779cff;
   --line: rgba(241, 237, 255, 0.12);
   --line-strong: rgba(185, 160, 255, 0.35);
-
-  --font-display: 'Manrope', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-accent: Georgia, 'Times New Roman', serif;
-
-  --radius: 18px;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-accent: Georgia, "Times New Roman", serif;
   --radius-sm: 12px;
-  --wrap: 1180px;
-  --gutter: clamp(20px, 5vw, 40px);
-  --section: clamp(80px, 11vw, 140px);
-  --header-h: 68px;
-
-  --shadow-window: 0 16px 28px -14px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.35);
-  --shadow-float: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 719px) {
+  :root { --gutter: 16px; }
 }

@@ -18,7 +18,7 @@
     }
   });
 
-  // Um único momento de movimento: os preços sobem quando a faixa lavanda entra na tela.
+  // Um único momento de movimento: os preços sobem quando a faixa escura entra na tela.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const band = document.querySelector('.paid-band');
   if (!band || reduce.matches || !('IntersectionObserver' in window)) return;
