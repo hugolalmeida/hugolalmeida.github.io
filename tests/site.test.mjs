@@ -151,24 +151,23 @@ const css = (f) => (existsSync(join(loadSite().root, 'assets', 'css', f)) ? read
 
 test('css-tokens', () => {
   const t = css('tokens.css').toLowerCase();
-  for (const c of ['#faf9f7', '#ffffff', '#111216', '#4b4e57', '#5b21b6', '#15803d', '#0e0c15', '#a78bfa']) {
+  for (const c of ['#141318', '#e5e1e9', '#c9c4d3', '#c7bfff', '#a79cf9', '#180064']) {
     assert.ok(t.includes(c), `tokens sem ${c}`);
   }
-  assert.ok(css('tokens.css').includes('Inter'), 'tokens sem Inter');
-  assert.ok(css('tokens.css').includes('cubic-bezier(0.23, 1, 0.32, 1)'), 'tokens sem a curva do /kit/');
-  // /links continua na paleta anterior
+  for (const f of ['Mulish', 'Instrument Sans', 'Source Code Pro']) assert.ok(css('tokens.css').includes(f), `tokens sem ${f}`);
   for (const c of ['#110d24', '#f1edff', '#aaa4c4', '#b9a0ff', '#779cff']) assert.ok(t.includes(c), `links sem ${c}`);
   for (const f of ['Manrope', 'DM Sans', 'Georgia']) assert.ok(css('tokens.css').includes(f), `links sem fonte ${f}`);
   const { html } = loadSite();
   assert.ok(html.includes('href="assets/css/tokens.css"') && html.includes('href="assets/css/site.css"'), 'CSS não ligado no HTML');
-  assert.match(html, /family=Inter/);
+  assert.match(html, /family=Mulish|family=Instrument\+Sans/);
+  assert.ok(!/M17\.472/.test(html), 'logo oficial do WhatsApp');
 });
 
 test('editorial-motion', () => {
   const s = css('site.css');
   assert.match(s, /@media \(hover: hover\) and \(pointer: fine\)/);
   assert.match(s, /scale\(0\.97\)/);
-  assert.match(s, /#0e0c15|var\(--night\)/);
+  assert.match(s, /#141318|var\(--bg\)/);
   assert.ok(!/transition:[^;{}]*background-color/.test(s), 'transição não anima background-color');
   assert.ok(!/transition:[^;{}]*\bcolor\b/.test(s), 'transição não anima color');
   const durations = [...s.matchAll(/transition:[^;]*?(\d*\.?\d+)s/g)].map((m) => Number(m[1]));

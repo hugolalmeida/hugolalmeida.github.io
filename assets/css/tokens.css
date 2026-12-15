@@ -1,30 +1,30 @@
-/* Site principal: mesma linguagem editorial clara do /kit/.
-   A paleta antiga fica no fim do arquivo e só alimenta /links. */
+/* Site principal — Obsidian & Lavender (Stitch).
+   A paleta antiga no fim do arquivo só alimenta /links. */
 :root {
-  --bg: #faf9f7;
-  --surface: #ffffff;
-  --txt: #111216;
-  --quiet: #4b4e57;
-  --hairline: rgba(17, 18, 22, 0.10);
-  --hairline-strong: rgba(17, 18, 22, 0.18);
-  --purple: #5b21b6;
-  --purple-soft: #6d28d9;
-  --purple-on-ink: #a78bfa;
-  --green: #15803d;
-  --night: #0e0c15;
-  --night-txt: #f4f2ee;
-  --night-quiet: #c9c4d6;
-  --night-line: rgba(255, 255, 255, 0.12);
-  --selection: #ddd6fe;
+  --bg: #141318;
+  --bg-deep: #0e0d13;
+  --surface: #1c1b21;
+  --surface-2: #201f25;
+  --txt: #e5e1e9;
+  --quiet: #c9c4d3;
+  --hairline: rgba(71, 69, 81, 0.85);
+  --hairline-strong: #474551;
+  --primary: #c7bfff;
+  --on-primary: #2e2078;
+  --band: #a79cf9;
+  --on-band: #180064;
+  --outline: #928f9c;
 
-  --font: "Inter", "Segoe UI", system-ui, sans-serif;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: "Mulish", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "Source Code Pro", ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
   --header-h: 64px;
-  --wrap: 1120px;
+  --wrap: 1200px;
   --measure: 68ch;
-  --gutter: 20px;
-  --section: clamp(64px, 7vw, 88px);
-  --radius: 12px;
+  --gutter: 24px;
+  --section: 80px;
+  --radius: 16px;
 
   /* /links — paleta anterior, intacta */
   --ink: #110d24;
@@ -44,5 +44,5 @@
 }
 
 @media (max-width: 719px) {
-  :root { --gutter: 16px; }
+  :root { --gutter: 20px; --section: 56px; }
 }
