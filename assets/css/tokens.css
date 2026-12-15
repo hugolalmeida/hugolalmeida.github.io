@@ -1,5 +1,32 @@
-/* Identidade herdada do portfólio de Hugo L. Almeida */
+/* Site principal — Obsidian & Lavender (Stitch).
+   A paleta antiga no fim do arquivo só alimenta /links. */
 :root {
+  --bg: #141318;
+  --bg-deep: #0e0d13;
+  --surface: #1c1b21;
+  --surface-2: #201f25;
+  --txt: #e5e1e9;
+  --quiet: #c9c4d3;
+  --hairline: rgba(71, 69, 81, 0.85);
+  --hairline-strong: #474551;
+  --primary: #c7bfff;
+  --on-primary: #2e2078;
+  --band: #a79cf9;
+  --on-band: #180064;
+  --outline: #928f9c;
+
+  --display: "Mulish", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "Source Code Pro", ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --header-h: 64px;
+  --wrap: 1200px;
+  --measure: 68ch;
+  --gutter: 24px;
+  --section: 80px;
+  --radius: 16px;
+
+  /* /links — paleta anterior, intacta */
   --ink: #110d24;
   --ink-2: #1a1533;
   --ink-3: #251e45;
@@ -9,19 +36,13 @@
   --blue: #779cff;
   --line: rgba(241, 237, 255, 0.12);
   --line-strong: rgba(185, 160, 255, 0.35);
-
-  --font-display: 'Manrope', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-accent: Georgia, 'Times New Roman', serif;
-
-  --radius: 18px;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-accent: Georgia, "Times New Roman", serif;
   --radius-sm: 12px;
-  --wrap: 1180px;
-  --gutter: clamp(20px, 5vw, 40px);
-  --section: clamp(80px, 11vw, 140px);
-  --header-h: 68px;
-
-  --shadow-window: 0 16px 28px -14px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.35);
-  --shadow-float: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 719px) {
+  :root { --gutter: 20px; --section: 56px; }
 }
