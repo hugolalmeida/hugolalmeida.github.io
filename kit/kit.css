@@ -190,6 +190,9 @@ h1 em { font-style: normal; color: var(--green); }
 .faq details[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
 .faq details p { margin: 0 0 16px; max-width: var(--measure); color: var(--muted); }
 
+.try { max-width: 720px; }
+.try .lead { margin-top: 10px; }
+.try .tiny { margin-top: 14px; }
 .band { margin-top: 72px; padding: 28px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .band h2 { font-size: clamp(26px, 4vw, 34px); }
 
