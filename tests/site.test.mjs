@@ -45,9 +45,10 @@ test('services-and-prices', () => {
   const s = section(site().html, 'servicos');
   assert.equal(count(s, 'service-card'), 6);
   const t = visibleText(s);
-  assert.match(t, /R\$ 60/);
-  assert.match(t, /R\$ 250/);
-  assert.equal((t.match(/sob orçamento/gi) || []).length, 4);
+  assert.match(t, /valor sob consulta/);
+  assert.match(t, /valor sob orçamento/);
+  assert.equal((t.match(/sob orçamento/gi) || []).length, 5);
+  assert.ok(!/R\$\s*60|R\$\s*250/.test(t));
 });
 
 test('forbidden-terms', () => {
@@ -86,7 +87,7 @@ test('faq-content', () => {
   const f = section(site().html, 'faq');
   assert.equal((f.match(/<details class="faq-item"/g) || []).length, 8);
   const t = visibleText(f);
-  for (const frag of ['Definido na proposta', 'Pix', 'entrada', 'restante na entrega', 'abatidos', 'videochamada', '24 horas', 'Meta One']) {
+  for (const frag of ['Definido na proposta', 'Pix', 'entrada', 'restante na entrega', 'sob consulta', 'videochamada', '24 horas', 'Meta One']) {
     assert.ok(t.includes(frag), `FAQ sem: ${frag}`);
   }
 });
@@ -118,7 +119,8 @@ test('json-ld', () => {
   assert.equal(ld['@type'], 'ProfessionalService');
   assert.equal(ld.name, 'Hugo L. Almeida');
   const offers = JSON.stringify(ld);
-  for (const v of ['"60"', '"250"', '"BRL"']) assert.ok(offers.includes(v), `JSON-LD sem ${v}`);
+  assert.ok(!/"60"|"250"/.test(offers), 'JSON-LD ainda publica preço fixo do diagnóstico ou do agente');
+  assert.ok(offers.includes('Sessão de diagnóstico') && offers.includes('Configuração de agente de IA no WhatsApp'));
 });
 
 test('content-without-js', () => {
@@ -141,7 +143,7 @@ test('images-have-alt', () => {
 test('runChecks-catches-content-errors', () => {
   const good = loadSite();
   const bad = (html) => runChecks({ ...good, html, text: visibleText(html) });
-  assert.ok(bad(good.html.replace('R$ 250', 'R$ 400')).some((e) => e.includes('R$ 400')));
+  assert.ok(bad(good.html.replace('Planilhas que ninguém aguenta mais', 'Planilhas que ninguém aguenta mais R$ 400')).some((e) => e.includes('R$ 400')));
   assert.ok(bad(good.html.replace('(vim%20pelo%20site)', '')).some((e) => e.includes('WhatsApp')));
   assert.ok(bad(good.html.replace('id="faq"', 'id="duvidas"')).some((e) => e.includes('faq')));
 });
@@ -262,7 +264,8 @@ test('links-page-content', () => {
   const pos = order.map((label) => t.indexOf(label));
   pos.forEach((p, i) => assert.ok(p >= 0, `falta "${order[i]}"`));
   assert.deepEqual([...pos].sort((a, b) => a - b), pos, 'botões fora da ordem do design');
-  assert.ok(t.includes('R$ 60') && t.includes('R$ 250'));
+  assert.ok(t.includes('valor sob consulta') && t.includes('valor sob orçamento'));
+  assert.ok(!/R\$\s*60|R\$\s*250|abatid/i.test(t));
   assert.ok(hrefs(h).includes('https://www.instagram.com/hugollalmeida/'), 'falta o link do Instagram');
   assert.match(h, /<script type="module" src="\.\.\/assets\/js\/origem\.js"><\/script>/);
 });
