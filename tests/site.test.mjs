@@ -213,7 +213,7 @@ test('deploy-publishes-only-site-files', () => {
   assert.ok(existsSync(p), 'falta pages.yml');
   const y = readFileSync(p, 'utf8');
   assert.match(y, /npm test/);
-  assert.match(y, /cp -r index\.html 404\.html favicon\.svg assets links _site\//);
+  assert.match(y, /cp -r index\.html 404\.html favicon\.svg assets links en _site\//);
   assert.match(y, /cp -r kit _site\//);
   assert.match(y, /path: _site/);
   for (const leak of ['docs', 'PRODUCT.md', '.impeccable', 'tools']) assert.ok(!new RegExp(`cp[^\n]*${leak.replace('.', '\.')}`).test(y), `publicaria ${leak}`);
@@ -311,5 +311,80 @@ test('links-safe', () => {
 
 test('deploy-includes-links', () => {
   const y = readFileSync(join(loadSite().root, '.github', 'workflows', 'pages.yml'), 'utf8');
-  assert.match(y, /cp -r index\.html 404\.html favicon\.svg assets links _site\//);
+  assert.match(y, /cp -r index\.html 404\.html favicon\.svg assets links en _site\//);
+});
+
+// ---------- Página /en (cartão em inglês) ----------
+const EN = join(loadSite().root, 'en', 'index.html');
+const enHtml = () => (existsSync(EN) ? readFileSync(EN, 'utf8') : '');
+
+test('en-card-content', () => {
+  const h = enHtml();
+  assert.ok(h, 'falta en/index.html');
+  assert.match(h, /<html lang="en">/);
+  assert.match(h, /<link rel="canonical" href="https:\/\/hugolalmeida\.github\.io\/en\/">/);
+  assert.match(h, /<meta name="theme-color" content="#141318">/);
+  assert.match(h, /<meta name="color-scheme" content="dark">/);
+  assert.match(h, /<meta property="og:locale" content="en_US">/);
+  assert.match(h, /href="\.\.\/assets\/css\/tokens\.css"/);
+  assert.match(h, /href="\.\.\/assets\/css\/links\.css"/);
+  assert.match(h, /href="\.\.\/favicon\.svg"/);
+  const t = visibleText(h).replaceAll('&amp;', '&');
+  for (const frag of [
+    'Hugo L. Almeida',
+    'Software developer & AI automation specialist',
+    'custom',
+    'Software Development · BYU–Idaho',
+    'What I build',
+    'AI Agents & Automations',
+    'Customer support, lead intake, and repetitive workflows.',
+    'Web Apps & Internal Systems',
+    'Built with Python, FastAPI, PostgreSQL, and Next.js.',
+    'Websites & Landing Pages',
+    'Fast, clean pages tailored for small businesses.',
+    'Connect on LinkedIn',
+    'Experience, background & direct message',
+    'Message on WhatsApp',
+    'Quick chat · remote projects',
+    'Portfolio',
+    'GitHub',
+    'Instagram',
+    'Available for remote projects',
+    'Versão em português',
+  ]) assert.ok(t.includes(frag), `falta "${frag}"`);
+  assert.ok(!/diploma|graduat/i.test(t), 'não afirmar diploma');
+  const links = hrefs(h);
+  for (const l of [
+    'https://www.linkedin.com/in/hugollalmeida/',
+    'https://wa.me/5524999877658?text=Hi%20Hugo!%20Great%20meeting%20you%20%E2%80%94%20let%27s%20connect.',
+    'https://hugolalmeida.github.io/hugo-almeida-portfolio/',
+    'https://github.com/hugolalmeida',
+    'https://www.instagram.com/hugollalmeida/',
+    '../links/',
+  ]) assert.ok(links.includes(l), `falta ${l}`);
+  assert.equal(count(h, 'link--offer'), 2);
+  assert.ok(!/M17\.472/.test(h), 'logo oficial do WhatsApp');
+});
+
+test('en-card-safe', () => {
+  const h = enHtml();
+  assert.equal(cspOf(h), cspOf(loadSite().html), 'CSP diferente da home');
+  for (const a of attrs(h, 'a')) {
+    if (attr(a, 'target') === '_blank') assert.equal(attr(a, 'rel'), 'noopener noreferrer');
+  }
+  const t = (visibleText(h) + ' ' + attrs(h, 'img').map((a) => attr(a, 'alt') || '').join(' ')).toLowerCase();
+  for (const term of ['r$ 400', 'r$ 80', 'mais vendido', 'presencial', 'canella']) assert.ok(!t.includes(term), `termo proibido: ${term}`);
+  const imgs = attrs(h, 'img');
+  assert.equal(imgs.length, 1);
+  for (const a of imgs) {
+    assert.ok((attr(a, 'alt') || '').trim() && attr(a, 'width') && attr(a, 'height'));
+    assert.ok(existsSync(join(loadSite().root, 'en', attr(a, 'src'))), `imagem inexistente: ${attr(a, 'src')}`);
+  }
+  assert.match(css('links.css'), /\.link-row\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*repeat\(3,/);
+  assert.match(css('links.css'), /\.link-row--pair\s*\{\s*grid-template-columns:\s*repeat\(2,/);
+});
+
+test('deploy-includes-en', () => {
+  const y = readFileSync(join(loadSite().root, '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.match(y, /cp -r index\.html 404\.html favicon\.svg assets links en _site\//);
 });
