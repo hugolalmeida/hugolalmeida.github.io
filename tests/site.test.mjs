@@ -268,6 +268,26 @@ test('links-page-content', () => {
   assert.ok(!/R\$\s*60|R\$\s*250|abatid/i.test(t));
   assert.ok(hrefs(h).includes('https://www.instagram.com/hugollalmeida/'), 'falta o link do Instagram');
   assert.match(h, /<script type="module" src="\.\.\/assets\/js\/origem\.js"><\/script>/);
+  for (const frag of [
+    'Transformo rotinas manuais em sites, sistemas e automações',
+    'Desenvolvimento de Software · BYU–Idaho',
+    'O que eu construo',
+    'Agentes de IA e automações',
+    'Atendimento, captação de leads e rotinas repetitivas.',
+    'Sistemas web e internos',
+    'Com Python, FastAPI, PostgreSQL e Next.js.',
+    'Sites e landing pages',
+    'Páginas rápidas e limpas para pequenos negócios.',
+    '1 hora por videochamada · valor sob consulta',
+    'Atende, tira dúvidas e marca horários · valor sob orçamento',
+    'Atendimento com hora marcada: terça e quinta,',
+    'English version',
+  ]) assert.ok(t.includes(frag), `falta "${frag}"`);
+  assert.ok(!/diploma|diplomad/i.test(t), 'não afirmar diploma');
+  assert.ok(h.includes('Transformo rotinas manuais em sites, sistemas e automações <em>sob medida</em>.'));
+  assert.ok(h.includes('Atendimento com hora marcada: terça e quinta, <span class="nowrap">18h–20h</span>, e sábado, <span class="nowrap">9h–14h</span>.'));
+  assert.ok(hrefs(h).includes('../en/'), 'falta o link da versão em inglês');
+  assert.ok(t.indexOf('O que eu construo') < t.indexOf('Agendar diagnóstico'), 'a seção nova deve vir antes dos botões');
 });
 
 test('links-origin-from-url', async () => {
