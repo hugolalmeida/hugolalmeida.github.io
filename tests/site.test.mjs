@@ -286,6 +286,7 @@ test('links-page-content', () => {
   assert.ok(!/diploma|diplomad/i.test(t), 'não afirmar diploma');
   assert.ok(h.includes('Transformo rotinas manuais em sites, sistemas e automações <em>sob medida</em>.'));
   assert.ok(h.includes('Atendimento com hora marcada: terça e quinta, <span class="nowrap">18h–20h</span>, e sábado, <span class="nowrap">9h–14h</span>.'));
+  assert.match(css('links.css'), /\.profile p\.edu\s*\{\s*max-width:\s*none;\s*white-space:\s*nowrap;/);
   assert.ok(hrefs(h).includes('../en/'), 'falta o link da versão em inglês');
   assert.ok(t.indexOf('O que eu construo') < t.indexOf('Agendar diagnóstico'), 'a seção nova deve vir antes dos botões');
 });
