@@ -51,3 +51,30 @@ em { font-style: normal; font-weight: 700; color: var(--primary); }
   .link:active { transform: none; }
 }
 .nowrap { white-space: nowrap; }
+
+/* Cartão em inglês (/en/). Seletores só desta página; /links/ permanece igual. */
+.card .profile { margin-bottom: 22px; }
+.card .profile p { max-width: 38ch; }
+.card .edu {
+  margin: 2px 0 0; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--hairline-strong); background: var(--surface);
+  color: var(--quiet); font-size: 0.8125rem; line-height: 1.3; letter-spacing: 0.01em;
+}
+.build { margin: 0 0 18px; }
+.build h2 {
+  margin: 0 0 10px; text-align: center;
+  font: 700 0.95rem/1.3 var(--display); letter-spacing: -0.01em; color: var(--txt);
+}
+.build ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.build li {
+  display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--hairline); background: var(--surface);
+}
+.build strong { font: 700 0.95rem/1.3 var(--display); letter-spacing: -0.01em; }
+.build span { color: var(--quiet); font-size: 0.875rem; line-height: 1.4; }
+.link-row--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-foot { margin: 22px 0 0; text-align: center; font-size: 0.875rem; line-height: 1.45; color: var(--quiet); }
+.card-foot a {
+  color: var(--primary); text-decoration: underline; text-underline-offset: 3px;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
